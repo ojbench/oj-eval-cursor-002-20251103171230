@@ -14,12 +14,28 @@
 #include <cstring>
 #include <iostream>
 #include <vector>
+#include <cstdint>
 
 // Do not use "using namespace std;"
 
 namespace sjtu {
 class int2048 {
-  // todo
+  // Internal representation: sign and little-endian base 1e9 digits
+  // The value zero is always stored with sign=false and digits.size()==1 && digits[0]==0
+private:
+  bool negative;
+  std::vector<uint32_t> digits;
+
+  // helpers on absolute values
+  static int compareAbs(const int2048 &a, const int2048 &b);
+  static void addAbsTo(int2048 &a, const int2048 &b);     // a = |a| + |b|
+  static void subAbsTo(int2048 &a, const int2048 &b);     // a = |a| - |b|, requires |a|>=|b|
+  static int2048 mulSimple(const int2048 &a, const int2048 &b);
+  static int2048 mulFFT(const int2048 &a, const int2048 &b);
+  static void trim(int2048 &x);
+  static bool isZero(const int2048 &x);
+  static int2048 divMod(const int2048 &a, const int2048 &b, int2048 &rem);
+
 public:
   // Constructors
   int2048();
